@@ -27,7 +27,7 @@ One TypeScript codebase produces the iOS app and the website.
 | **Native feel** | Expo Haptics, Symbols, Image, Font (Rubik via Google Fonts), Safe Area Context, Screens |
 | **State and data** | In-app store (React context) with illustrative sample data in `src/data/`. No backend or database |
 | **Logic** | Plain TypeScript in `src/lib/`: forecast engine, money and spending analysis, intelligence and recommendations, plain-English question answering |
-| **Hosting** | Vercel (static export, deployed from GitHub Actions) |
+| **Hosting** | Vercel (static export, built by Vercel from GitHub) |
 | **Tooling** | Expo CLI, ESLint (`expo lint`), `tsc --noEmit`, Playwright for site screenshots |
 
 ## What it shows
@@ -114,11 +114,9 @@ Then commit `docs/screenshots/`.
 
 `src/app` holds routes only, `src/screens` and `src/components` draw things, `src/lib` holds the engines (money, forecast, search, ask) and `src/data` holds sample data and content. See **[ARCHITECTURE.md](ARCHITECTURE.md)** for the full screen-by-screen flow and what is mocked versus what production would need.
 
-## Deploying (CI)
+## Deploying
 
-Every push to `main` runs a typecheck and a web build, and then publishes to the Vercel site above. Pull requests run the checks only.
-
-The workflow in `.github/workflows/ci.yml` needs three repository secrets: `VERCEL_TOKEN` (create one in your Vercel account settings), `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`.
+Push to `main` on GitHub and Vercel checks the types, builds the site and publishes it. If either step fails, the live site stays as it is. GitHub Actions isn't used.
 
 ## Licence and content
 
